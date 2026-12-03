@@ -3,9 +3,12 @@ import 'package:qaari_sl_mobile/core/models/reciter.dart';
 import 'package:qaari_sl_mobile/core/theme/app_theme.dart';
 import 'package:qaari_sl_mobile/shared/widgets/widgets.dart';
 
-/// Portraits for the live reciters.
-/// Sufi uses Abdirashid, Alafasy uses his own photo, al-Hussary uses Mustafe.
+/// Built-in portrait, used only when the reciter has no photo from the admin.
+/// The admin photo (photo_url) always wins so staff can change it without an
+/// app update.
 String? reciterPortraitAsset(Reciter reciter) {
+  if ((reciter.photoUrl ?? '').trim().isNotEmpty) return null;
+
   final haystack = '${reciter.nameEnglish} ${reciter.nameSomali}'.toLowerCase();
 
   if (haystack.contains('sufi') ||
@@ -21,10 +24,7 @@ String? reciterPortraitAsset(Reciter reciter) {
   if (haystack.contains('abdilahi') || haystack.contains('cabdilaahi')) {
     return 'assets/images/sheikh_abdilahi.jpg';
   }
-  if (haystack.contains('hussary') ||
-      haystack.contains('husary') ||
-      haystack.contains('mustafe') ||
-      haystack.contains('mahmoud')) {
+  if (haystack.contains('mustafe')) {
     return 'assets/images/sheikh_mustafe.jpg';
   }
 

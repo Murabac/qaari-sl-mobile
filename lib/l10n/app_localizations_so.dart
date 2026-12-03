@@ -115,10 +115,10 @@ class AppLocalizationsSo extends AppLocalizations {
   String get searchReciters => 'Raadi qaari...';
 
   @override
-  String get settings => 'Dejinta';
+  String get settings => 'Settings';
 
   @override
-  String get language => 'LUUQADDA';
+  String get language => 'Language';
 
   @override
   String get account => 'AKOONKA';
